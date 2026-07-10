@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAND DATABASE - JoJo Stands</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="main-navbar">
+        <a href="index.html" class="navbar-brand">✦ STAND DATABASE</a>
+        <div class="navbar-search">
+            <input type="search" placeholder="Search stands..." id="search-input">
+        </div>
+        <div class="navbar-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="create.html">Create</a>
+            <a href="database.html">Database</a>
+            <a href="profile.html">Profile</a>
+            <div id="auth-section">
+                <a href="login.html" class="btn btn-primary" id="login-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section style="text-align: center; padding: 4rem 2rem; background: linear-gradient(180deg, var(--primary-gray), var(--primary-black));">
+            <h1 style="font-size: 4rem; color: var(--primary-gold); text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);">
+                Welcome to STAND DATABASE
+            </h1>
+            <p style="font-size: 1.2rem; color: var(--text-gray); margin: 1rem 0;">
+                Discover, create, and share your own Stands from JoJo's Bizarre Adventure
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="database.html" class="btn btn-primary">Browse Database</a>
+                <a href="create.html" class="btn btn-secondary">Create Stand</a>
+            </div>
+        </section>
+
+        <!-- Featured Stands -->
+        <section style="padding: 2rem;">
+            <h2 style="color: var(--primary-gold); margin-bottom: 2rem; text-align: center;">Featured Stands</h2>
+            <div id="featured-stands" class="card-grid"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initAuth, getCurrentUser } from './js/auth.js';
+        import { db, collection, query, orderBy, limit, getDocs } from './js/firebase.js';
+        import { showToast } from './js/utils.js';
+
+        // Initialize auth
+        initAuth().then(user => {
+            updateAuthUI(user);
+        });
+
+        // Load featured stands
+        async function loadFeaturedStands() {
+            try {
+                const q = query(collection(db, 'stands'), orderBy('createdAt', 'desc'), limit(6));
+                const snapshot = await getDocs(q);
+                
+                const container = document.getElementById('featured-stands');
+                container.innerHTML = '';
+                
+                if (snapshot.empty) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 2rem; grid-column: 1 / -1;">
+                            <p style="color: var(--text-gray);">No stands created yet. Be the first!</p>
+                            <a href="create.html" class="btn btn-primary" style="margin-top: 1rem;">Create Stand</a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                snapshot.docs.forEach(doc => {
+                    const stand = { id: doc.id, ...doc.data() };
+                    const card = document.createElement('div');
+                    card.className = 'stand-card';
+                    card.innerHTML = `
+                        <img src="${stand.imageURL || '/api/placeholder/400/300'}" alt="${stand.name}" class="stand-card-image" loading="lazy">
+                        <div class="stand-card-content">
+                            <h3 class="stand-card-title">${stand.name}</h3>
+                            <p class="stand-card-user">👤 ${stand.user || 'Unknown'}</p>
+                            <span class="stand-card-rank">${stand.rank || 'N/A'}</span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => {
+                        window.location.href = `/stand.html?id=${stand.id}`;
+                    });
+                    container.appendChild(card);
+                });
+                
+            } catch (error) {
+                console.error('Error loading featured stands:', error);
+            }
+        }
+
+        loadFeaturedStands();
+
+        // Update auth UI
+        function updateAuthUI(user) {
+            const authSection = document.getElementById('auth-section');
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-profile">
+                        <img src="${user.photoURL || '/api/placeholder/32/32'}" alt="Avatar" class="user-avatar">
+                        <span class="user-name">${user.displayName || 'User'}</span>
+                        <button class="logout-btn" onclick="logout()">✕</button>
+                    </div>
+                `;
+            } else {
+                authSection.innerHTML = `
+                    <a href="login.html" class="btn btn-primary">Login</a>
+                `;
+            }
+        }
+
+        // Logout function
+        window.logout = async function() {
+            const { signOutUser } = await import('./js/auth.js');
+            const result = await signOutUser();
+            if (result.success) {
+                showToast('Logged out successfully', 'success');
+                window.location.reload();
+            }
+        };
+
+        // Search handler
+        document.getElementById('search-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value.trim();
+                if (query) {
+                    window.location.href = `/database.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
