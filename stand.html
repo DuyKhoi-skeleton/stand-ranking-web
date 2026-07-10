@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stand Detail - STAND DATABASE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">✦ STAND DATABASE</a>
+        <div class="navbar-search">
+            <input type="search" placeholder="Search stands..." id="search-input">
+        </div>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="create.html">Create</a>
+            <a href="database.html">Database</a>
+            <a href="profile.html">Profile</a>
+            <div id="auth-section">
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="stand-detail" class="stand-detail"></div>
+    </main>
+
+    <script type="module">
+        import { initAuth, getCurrentUser } from './js/auth.js';
+        import './js/stand.js';
+        import { showToast } from './js/utils.js';
+
+        // Initialize auth
+        initAuth().then(user => {
+            updateAuthUI(user);
+        });
+
+        function updateAuthUI(user) {
+            const authSection = document.getElementById('auth-section');
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-profile">
+                        <img src="${user.photoURL || '/api/placeholder/32/32'}" alt="Avatar" class="user-avatar">
+                        <span class="user-name">${user.displayName || 'User'}</span>
+                        <button class="logout-btn" onclick="logout()">✕</button>
+                    </div>
+                `;
+            }
+        }
+
+        window.logout = async function() {
+            const { signOutUser } = await import('./js/auth.js');
+            await signOutUser();
+            window.location.reload();
+        };
+
+        // Search handler
+        document.getElementById('search-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value.trim();
+                if (query) {
+                    window.location.href = `/database.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

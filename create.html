@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Stand - STAND DATABASE</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="navbar-brand">✦ STAND DATABASE</a>
+        <div class="navbar-search">
+            <input type="search" placeholder="Search stands..." id="search-input">
+        </div>
+        <div class="navbar-links">
+            <a href="index.html">Home</a>
+            <a href="create.html" class="active">Create</a>
+            <a href="database.html">Database</a>
+            <a href="profile.html">Profile</a>
+            <div id="auth-section">
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="form-container">
+            <h1 style="color: var(--primary-gold); margin-bottom: 2rem;">✦ Create New Stand</h1>
+            
+            <form id="stand-form">
+                <!-- Basic Information -->
+                <div class="form-group">
+                    <label for="name">Stand Name *</label>
+                    <input type="text" id="name" placeholder="Enter stand name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="user">Stand User *</label>
+                    <input type="text" id="user" placeholder="Enter user name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Stand Type</label>
+                    <select id="type">
+                        <option value="">Select type</option>
+                        <option value="Close-Range">Close-Range</option>
+                        <option value="Long-Range">Long-Range</option>
+                        <option value="Automatic">Automatic</option>
+                        <option value="Phenomenon">Phenomenon</option>
+                        <option value="Bind">Bind</option>
+                        <option value="Colony">Colony</option>
+                        <option value="Integrated">Integrated</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rank">Stand Rank</label>
+                    <select id="rank">
+                        <option value="">Select rank</option>
+                        <option value="E">E</option>
+                        <option value="D">D</option>
+                        <option value="C">C</option>
+                        <option value="B">B</option>
+                        <option value="A">A</option>
+                        <option value="S">S</option>
+                        <option value="SS">SS</option>
+                        <option value="SSS">SSS</option>
+                    </select>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">Description *</label>
+                    <textarea id="description" placeholder="Describe your stand..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="appearance">Appearance</label>
+                    <textarea id="appearance" placeholder="Describe the appearance..."></textarea>
+                </div>
+
+                <!-- Stats -->
+                <div class="form-group">
+                    <label>Stand Stats</label>
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <label>Power <span id="stat-power-value">3</span></label>
+                            <input type="range" id="stat-power" min="0" max="5" value="3" step="1">
+                        </div>
+                        <div class="stat-item">
+                            <label>Speed <span id="stat-speed-value">3</span></label>
+                            <input type="range" id="stat-speed" min="0" max="5" value="3" step="1">
+                        </div>
+                        <div class="stat-item">
+                            <label>Range <span id="stat-range-value">3</span></label>
+                            <input type="range" id="stat-range" min="0" max="5" value="3" step="1">
+                        </div>
+                        <div class="stat-item">
+                            <label>Durability <span id="stat-durability-value">3</span></label>
+                            <input type="range" id="stat-durability" min="0" max="5" value="3" step="1">
+                        </div>
+                        <div class="stat-item">
+                            <label>Precision <span id="stat-precision-value">3</span></label>
+                            <input type="range" id="stat-precision" min="0" max="5" value="3" step="1">
+                        </div>
+                        <div class="stat-item">
+                            <label>Potential <span id="stat-potential-value">3</span></label>
+                            <input type="range" id="stat-potential" min="0" max="5" value="3" step="1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Radar Chart -->
+                <div class="form-group">
+                    <label>Stats Radar</label>
+                    <div id="radar-chart" class="radar-container" style="max-width: 400px; margin: 0 auto;"></div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-group">
+                    <label for="skill">Skills & Abilities</label>
+                    <textarea id="skill" placeholder="List skills and abilities..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="ultimate">Ultimate Ability</label>
+                    <textarea id="ultimate" placeholder="Describe the ultimate ability..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="weakness">Weaknesses</label>
+                    <textarea id="weakness" placeholder="List weaknesses..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="history">History</label>
+                    <textarea id="history" placeholder="Describe the history..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="review">Review</label>
+                    <textarea id="review" placeholder="Add your review..."></textarea>
+                </div>
+
+                <!-- Images -->
+                <div class="form-group">
+                    <label for="image-upload">Stand Image</label>
+                    <input type="file" id="image-upload" accept="image/*">
+                    <img id="image-preview" style="display: none; max-width: 100%; margin-top: 0.5rem; border-radius: 8px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="icon-upload">Stand Icon</label>
+                    <input type="file" id="icon-upload" accept="image/*">
+                    <img id="icon-preview" style="display: none; max-width: 100px; margin-top: 0.5rem; border-radius: 50%;">
+                </div>
+
+                <!-- Submit -->
+                <button type="button" id="submit-stand" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.2rem;">
+                    ✦ Create Stand
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initAuth, getCurrentUser } from './js/auth.js';
+        import './js/create.js';
+        import { showToast } from './js/utils.js';
+
+        // Initialize auth
+        initAuth().then(user => {
+            updateAuthUI(user);
+        });
+
+        function updateAuthUI(user) {
+            const authSection = document.getElementById('auth-section');
+            if (user) {
+                authSection.innerHTML = `
+                    <div class="user-profile">
+                        <img src="${user.photoURL || '/api/placeholder/32/32'}" alt="Avatar" class="user-avatar">
+                        <span class="user-name">${user.displayName || 'User'}</span>
+                        <button class="logout-btn" onclick="logout()">✕</button>
+                    </div>
+                `;
+            }
+        }
+
+        window.logout = async function() {
+            const { signOutUser } = await import('./js/auth.js');
+            await signOutUser();
+            window.location.reload();
+        };
+
+        // Search handler
+        document.getElementById('search-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const query = e.target.value.trim();
+                if (query) {
+                    window.location.href = `/database.html?search=${encodeURIComponent(query)}`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

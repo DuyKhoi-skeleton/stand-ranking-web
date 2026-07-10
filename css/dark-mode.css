@@ -1,0 +1,80 @@
+/* css/dark-mode.css - Dark Mode Enhancements */
+.dark-mode {
+    --primary-black: #0a0a0a;
+    --primary-white: #f5f5f5;
+    --primary-gray: #1a1a1a;
+    --secondary-gray: #2a2a2a;
+    --card-bg: #121212;
+    --border-color: #2a2a2a;
+}
+
+/* Smooth transitions for theme switching */
+body,
+.navbar,
+.stand-card,
+.form-container,
+.stand-detail-section {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e6c200;
+}
+
+/* Selection color */
+::selection {
+    background: var(--primary-gold);
+    color: var(--primary-black);
+}
+
+/* Glow effects */
+.glow-text {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.glow-border {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
+}
+
+/* Image placeholder */
+.image-placeholder {
+    background: linear-gradient(135deg, var(--primary-gray), var(--secondary-gray));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-gray);
+    font-size: 3rem;
+}
+
+/* Badge */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-gold {
+    background: var(--primary-gold);
+    color: var(--primary-black);
+}
+
+.badge-gray {
+    background: var(--primary-gray);
+    color: var(--text-gray);
+}
